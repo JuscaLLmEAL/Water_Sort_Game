@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Water Sort Puzzle</title>
+  <link rel="stylesheet" href="css/shared.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+  <div class="bg-pattern"></div>
+  <div class="grid-overlay"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <h1 class="display-font nav-logo gradient-text">💧 Water Sort</h1>
+      <div class="nav-links">
+        <button class="nav-link active" onclick="navigateTo('home')">Home</button>
+        <button class="nav-link" onclick="navigateTo('levels')">Levels</button>
+        <button class="nav-link" onclick="navigateTo('help')">Help</button>
+        <button class="nav-link" onclick="navigateTo('aboutus')">About</button>
+        <button class="theme-btn" id="themeBtn" title="Toggle theme">🌙</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="home-main">
+    <div class="home-center">
+
+      <!-- Animated Tubes -->
+      <div class="deco-tubes fade-in">
+        <!-- Tube 1: Sunset gradient -->
+        <div class="deco-tube" style="background: linear-gradient(180deg,
+          #ff6b6b 0%,#ff6b6b 25%,
+          #ffa07a 25%,#ffa07a 50%,
+          #ffd700 50%,#ffd700 75%,
+          #ff69b4 75%,#ff69b4 100%);">
+        </div>
+        <!-- Tube 2: Ocean gradient -->
+        <div class="deco-tube deco-tube--mid" style="background: linear-gradient(180deg,
+          #00c6ff 0%,#00c6ff 25%,
+          #0072ff 25%,#0072ff 50%,
+          #7b2ff7 50%,#7b2ff7 75%,
+          #f107a3 75%,#f107a3 100%);">
+        </div>
+        <!-- Tube 3: Nature gradient -->
+        <div class="deco-tube deco-tube--low" style="background: linear-gradient(180deg,
+          #43e97b 0%,#43e97b 25%,
+          #38f9d7 25%,#38f9d7 50%,
+          #fa709a 50%,#fa709a 75%,
+          #fee140 75%,#fee140 100%);">
+        </div>
+      </div>
+
+      <h2 class="display-font home-title fade-in stagger-1">
+        Water Sort <span class="gradient-text">Puzzle</span>
+      </h2>
+
+      <p class="home-subtitle fade-in stagger-2">
+        Sort the colored water into tubes. Each tube should contain only one color.
+      </p>
+
+      <!-- Buttons -->
+      <div class="home-btns fade-in stagger-3">
+        <button id="playBtn" class="btn-primary">🎮 Play Now</button>
+        <button id="continueBtn" class="btn-secondary" style="display:none">
+          ▶ Continue Level <span id="continueLvl"></span>
+        </button>
+      </div>
+
+      <!-- Stats -->
+      <div id="statsBlock" class="settings-panel stats-panel fade-in stagger-4" style="display:none">
+        <h3 class="display-font panel-title">Your Progress</h3>
+        <div class="stats-row">
+          <div class="stat-item">
+            <div class="display-font stat-num" style="color:var(--accent)" id="statHighest">1</div>
+            <div class="stat-label">Highest Level</div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <div class="display-font stat-num" style="color:var(--warning)" id="statStars">0</div>
+            <div class="stat-label">Total Stars</div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <div class="display-font stat-num" style="color:var(--accent-secondary)" id="statCompleted">0</div>
+            <div class="stat-label">Completed</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Settings -->
+      <div class="settings-panel fade-in stagger-4">
+        <h3 class="display-font panel-title">Settings</h3>
+        <div class="setting-row">
+          <div class="setting-label"><span class="setting-icon">🔊</span> Sound Effects</div>
+          <div id="soundToggle" class="toggle-switch active"></div>
+        </div>
+        <div class="setting-row">
+          <div class="setting-label"><span class="setting-icon">🎵</span> Music</div>
+          <div id="musicToggle" class="toggle-switch active"></div>
+        </div>
+      </div>
+
+      <!-- How to Play -->
+      <div class="settings-panel how-to fade-in stagger-4">
+        <h3 class="display-font panel-title" style="text-align:center">How to Play</h3>
+        <div class="how-steps">
+          <div class="how-step">
+            <span class="how-num">1️⃣</span>
+            <span>Tap a tube to <strong>select</strong> it</span>
+          </div>
+          <div class="how-step">
+            <span class="how-num">2️⃣</span>
+            <span>Tap another tube to <strong>pour</strong> — colors must match</span>
+          </div>
+          <div class="how-step">
+            <span class="how-num">3️⃣</span>
+            <span>Fill each tube with <strong>one color only</strong> to win</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="js/shared.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

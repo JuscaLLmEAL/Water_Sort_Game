@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Playing – Water Sort</title>
+  <link rel="stylesheet" href="css/shared.css">
+  <link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+  <div class="bg-pattern"></div>
+  <div class="grid-overlay"></div>
+  <div class="freeze-overlay" id="freezeOverlay"></div>
+
+  <!-- Canvas for liquid pour arcs -->
+  <canvas id="pourCanvas"></canvas>
+
+  <!-- Toast notification -->
+  <div id="toastMsg"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <button id="pauseBtn" class="btn-icon" title="Pause (Esc)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="6" y="4" width="4" height="16" />
+          <rect x="14" y="4" width="4" height="16" />
+        </svg>
+      </button>
+
+      <div class="hud-center">
+        <h1 class="display-font hud-level">Level <span id="currentLevelNum">1</span></h1>
+        <p class="hud-sub">
+          Moves: <span class="hud-moves" id="moveCount">0</span>
+          &nbsp;·&nbsp;
+          <span class="hud-timer" id="timer">00:00</span>
+        </p>
+      </div>
+
+      <div class="hud-actions">
+        <button id="hintBtn" class="btn-icon badge-wrap" title="Hint (H)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+          <span class="badge" id="hintCount">3</span>
+        </button>
+        <button id="undoBtn" class="btn-icon badge-wrap" title="Undo (U)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 7v6h6"/>
+            <path d="M3 13a9 9 0 1 0 3-7"/>
+          </svg>
+          <span class="badge" id="undoCount">5</span>
+        </button>
+        <button id="freezeBtn" class="btn-icon badge-wrap" title="Time Freeze (F)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="2" x2="12" y2="22"/>
+            <line x1="2" y1="12" x2="22" y2="12"/>
+            <line x1="4" y1="4" x2="20" y2="20"/>
+            <line x1="20" y1="4" x2="4" y2="20"/>
+          </svg>
+          <span class="badge" id="freezeCount">3</span>
+        </button>
+        <button id="extraTubeBtn" class="btn-icon" title="Add Empty Tube (T)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+        </button>
+        <button id="musicBtn" class="btn-icon" title="Toggle Music (M)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 18V5l12-2v13"/>
+            <circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+          </svg>
+        </button>
+        <button id="retryBtn" class="btn-icon" title="Retry (R)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M1 4v6h6" />
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="hud-strip"></div>
+  </nav>
+
+  <!-- Game Board -->
+  <main class="game-main">
+    <div id="gameBoard" class="game-board"></div>
+  </main>
+
+  <!-- Pause Modal -->
+  <div id="pauseModal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-icon">⏸</div>
+      <h2 class="display-font modal-title">Paused</h2>
+      <div class="modal-btns">
+        <button id="resumeBtn" class="btn-primary">▶ Resume</button>
+        <button id="restartBtn" class="btn-secondary">↺ Restart Level</button>
+        <button id="levelsBtn" class="btn-secondary"> Level Select</button>
+        <button id="homeBtn" class="btn-secondary">🏠 Home</button>
+      </div>
+      <p class="modal-hint">Press Esc to resume</p>
+    </div>
+  </div>
+
+  <!-- Win Modal -->
+  <div id="winModal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-icon">🏆</div>
+      <h2 class="display-font modal-title">Level Complete!</h2>
+      <div class="stars-display" id="finalStars">★★★</div>
+      <p class="modal-stats">
+        Moves: <strong class="accent-text" id="finalMoves">0</strong>
+        &nbsp;·&nbsp;
+        Time: <strong class="blue-text" id="finalTime">00:00</strong>
+      </p>
+      <div class="modal-btns">
+        <button id="nextLevelBtn" class="btn-primary">Next Level →</button>
+        <button id="winLevelsBtn" class="btn-secondary">Level Select</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lose Modal -->
+  <div id="loseModal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-icon">😔</div>
+      <h2 class="display-font modal-title">Stuck!</h2>
+      <p class="modal-body">No valid moves remain. Use Undo or Hint next time!</p>
+      <div class="modal-btns">
+        <button id="retryModalBtn" class="btn-primary">↺ Try Again</button>
+        <button id="loseLevelsBtn" class="btn-secondary">Level Select</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/shared.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

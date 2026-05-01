@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Play – Water Sort</title>
+  <link rel="stylesheet" href="css/shared.css">
+  <link rel="stylesheet" href="css/help.css">
+</head>
+<body>
+  <div class="bg-pattern"></div>
+  <div class="grid-overlay"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <button class="btn-icon" onclick="navigateTo('home')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M19 12H5M12 19l-7-7 7-7" />
+        </svg>
+      </button>
+      <h1 class="display-font nav-logo gradient-text">How to Play</h1>
+      <div style="width:46px"></div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="page-main">
+    <div class="page-container">
+
+      <!-- Steps -->
+      <div class="settings-panel">
+        <h2 class="display-font section-title">Basic Steps</h2>
+        <div class="steps-list">
+          <div class="step-item">
+            <div class="step-icon" style="background:linear-gradient(135deg,#00e5a0,#0ea5d4)"><span>1</span></div>
+            <div>
+              <h3 class="step-heading">Select a Tube</h3>
+              <p class="step-body">Click on a tube to select it. The selected tube will lift up and glow green.</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-icon" style="background:linear-gradient(135deg,#00e5a0,#0ea5d4)"><span>2</span></div>
+            <div>
+              <h3 class="step-heading">Pour Water</h3>
+              <p class="step-body">Click another tube to pour the top color. You can only pour onto a matching color or into an empty tube.</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-icon" style="background:linear-gradient(135deg,#00e5a0,#0ea5d4)"><span>3</span></div>
+            <div>
+              <h3 class="step-heading">Sort All Colors</h3>
+              <p class="step-body">Each tube must end up containing only one color. Solve every level in as few moves as possible to earn 3 stars!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Power-ups -->
+      <div class="settings-panel">
+        <h2 class="display-font section-title">Power-Ups</h2>
+        <div class="steps-list">
+          <div class="step-item">
+            <div class="step-icon" style="background:linear-gradient(135deg,#ffd166,#fb8500)">💡</div>
+            <div>
+              <h3 class="step-heading">Hint <span class="step-sub">(3 per level)</span></h3>
+              <p class="step-body">Highlights two tubes that make a smart move.</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-icon" style="background:linear-gradient(135deg,#9b5de5,#118ab2)">↶</div>
+            <div>
+              <h3 class="step-heading">Undo <span class="step-sub">(5 per level)</span></h3>
+              <p class="step-body">Reverses your last pour.</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-icon" style="background:linear-gradient(135deg,#00d4ff,#118ab2)">❄</div>
+            <div>
+              <h3 class="step-heading">Time Freeze <span class="step-sub">(3 per level)</span></h3>
+              <p class="step-body">Pauses the timer for 5 seconds — handy for thinking.</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-icon" style="background:linear-gradient(135deg,#06d6a0,#9b5de5)">+</div>
+            <div>
+              <h3 class="step-heading">Extra Tube <span class="step-sub">(1 per level)</span></h3>
+              <p class="step-body">Adds an empty tube — gives you breathing room when stuck.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Keyboard shortcuts -->
+      <div class="settings-panel">
+        <h2 class="display-font section-title">Keyboard Shortcuts</h2>
+        <div class="kbd-grid">
+          <div class="kbd-item"><kbd class="kbd">1</kbd>–<kbd class="kbd">9</kbd> Select tube</div>
+          <div class="kbd-item"><kbd class="kbd">U</kbd> Undo</div>
+          <div class="kbd-item"><kbd class="kbd">H</kbd> Hint</div>
+          <div class="kbd-item"><kbd class="kbd">F</kbd> Freeze</div>
+          <div class="kbd-item"><kbd class="kbd">T</kbd> Extra Tube</div>
+          <div class="kbd-item"><kbd class="kbd">R</kbd> Retry</div>
+          <div class="kbd-item"><kbd class="kbd">Esc</kbd> Pause / Resume</div>
+        </div>
+      </div>
+
+      <!-- Star rating -->
+      <div class="settings-panel">
+        <h2 class="display-font section-title">Star Rating</h2>
+        <p class="step-body" style="margin-bottom:0.75rem">Earn up to 3 stars per level based on how few moves you use:</p>
+        <ul class="star-list">
+          <li><span class="stars-display" style="font-size:1rem">★★★</span> — at most 2 × tubes moves</li>
+          <li><span class="stars-display" style="font-size:1rem">★★</span>☆ — up to 3 × tubes moves</li>
+          <li><span class="stars-display" style="font-size:1rem">★</span>☆☆ — anything more</li>
+        </ul>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="js/shared.js"></script>
+  <script src="js/help.js"></script>
+</body>
+</html>

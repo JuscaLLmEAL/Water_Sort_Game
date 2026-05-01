@@ -1,0 +1,9 @@
+/* aboutus.css — reuses page layout from help.css */
+/* .page-main, .page-container, .step-item etc. defined in help.css */
+/* This file is kept for any aboutus-specific overrides if needed */
+
+.step-icon span {
+  font-size: 0.75rem;
+  line-height: 1;
+  text-align: center;
+}
